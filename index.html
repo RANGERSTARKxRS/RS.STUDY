@@ -196,15 +196,17 @@ table.rs-table td{padding:8px;border-bottom:1px solid var(--border);vertical-ali
 
 /* Ranger Stark A4 Background Pages */
 .a4-sheet{position:relative;width:100%;aspect-ratio:1055/1491;background-size:100% 100%;background-repeat:no-repeat;border-radius:10px;box-shadow:0 10px 28px rgba(11,42,91,.18);overflow:hidden;background-color:#fff}
-.a4-body{position:absolute;top:11.5%;bottom:8%;left:6%;right:6%;overflow:hidden;display:flex;flex-direction:column;gap:8px}
-.a4-ch-title{font-size:16px;font-weight:900;color:#0B2A5B;line-height:1.25;border-bottom:2px solid #E58A24;padding-bottom:4px}
-.a4-ch-sub{font-size:11.5px;font-weight:700;color:#2878C8;margin-top:2px}
-.a4-sec-head{font-size:13.5px;font-weight:900;color:#E58A24;margin-top:2px}
-.a4-block{padding:2px 0}
-.a4-block-h{font-size:13px;font-weight:800;color:#0B2A5B;margin-bottom:2px}
-.a4-block-p{font-size:12px;line-height:1.48;color:#141C2E;white-space:pre-line}
-.a4-q{font-size:12.5px;font-weight:800;color:#0F172A;line-height:1.4;white-space:pre-line}
-.a4-a{font-size:12px;font-weight:500;color:#144482;line-height:1.48;margin-top:3px;white-space:pre-line}
+.a4-body{position:absolute;top:11.2%;bottom:7.4%;left:5.6%;right:5.6%;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+.a4-ch-title{font-size:15.5px;font-weight:900;color:#0B2A5B;line-height:1.25;text-align:center}
+.a4-ch-sub{font-size:11px;font-weight:700;color:#2878C8;margin-top:1px;text-align:center}
+.a4-big-head{text-align:center;font-size:17px;font-weight:900;color:#0B2A5B;letter-spacing:.5px;padding:3px 0 4px;border-bottom:2px solid #E58A24;margin-bottom:2px}
+.a4-qa-sub{text-align:center;font-size:11.5px;font-weight:700;color:#2878C8;margin-bottom:4px}
+.a4-sec-head{font-size:13px;font-weight:900;color:#E58A24;margin-top:2px}
+.a4-block{padding:1px 0}
+.a4-block-h{font-size:12.5px;font-weight:800;color:#0B2A5B;margin-bottom:1px}
+.a4-block-p{font-size:11.8px;line-height:1.42;color:#141C2E;white-space:pre-line}
+.a4-q{font-size:12.2px;font-weight:800;color:#0F172A;line-height:1.38;white-space:pre-line}
+.a4-a{font-size:11.8px;font-weight:500;color:#144482;line-height:1.42;margin-top:2px;white-space:pre-line}
 .a4-page-num{position:absolute;right:7.8%;bottom:2.1%;font-size:12.5px;font-weight:900;color:#0B2A5B;pointer-events:none}
 
 </style>
@@ -917,9 +919,21 @@ function renderSelectChapter(classId, subjectId, bookId) {
     }).join("");
   }
 
+  const coverBanner = `
+    <div class="card" style="display:flex;align-items:center;gap:14px;padding:14px;background:linear-gradient(135deg,#F4F8FF,#FFFFFF);">
+      ${book.cover_image
+        ? `<img src="${esc(book.cover_image)}" alt="${esc(book.title)}" style="width:74px;height:100px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 6px 14px rgba(11,42,91,.18);" />`
+        : `<div class="book-thumb-placeholder" style="width:74px;height:100px;">BOOK</div>`}
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:16.5px;font-weight:900;color:var(--navy);line-height:1.25;">${esc(book.title)}</div>
+        <div style="font-size:12.5px;color:var(--muted);font-weight:600;margin-top:4px;">${esc(cls.name)} • ${esc(sub.name)}</div>
+        <div style="font-size:12px;color:var(--blue);font-weight:700;margin-top:5px;">${hasBookContent(book) ? book.chapters.length + " Chapters" : "Content Unavailable"}</div>
+      </div>
+    </div>`;
   return topBar(book.title, `${cls.name} • ${sub.name}`) + `
     <div class="content stack">
       <div class="breadcrumb">${esc(cls.name)} &rsaquo; ${esc(sub.name)} &rsaquo; ${esc(book.title)}</div>
+      ${coverBanner}
       <div class="heading-orange">4. Select Chapter</div>
       ${bodyHtml}
     </div>`;
@@ -950,153 +964,28 @@ function renderMcqStudyCard(item) {
     </div>`;
 }
 
-function buildChapterA4Pages(ch) {
-  const pages = [];
-
-  // Page 1: ALWAYS Summary ONLY (1 page max)
-  const summaryBlocks = [];
-  const otherSections = [];
-  (ch.sections || []).forEach(sec => {
-    if (sec.type === "study_notes") {
-      (sec.items || []).forEach((it, idx) => {
-        summaryBlocks.push({
-          kind: "note",
-          secTitle: idx === 0 ? (sec.title || "सारांश (Summary)") : "",
-          heading: it.heading || "",
-          body: it.body || ""
-        });
-      });
-    } else {
-      otherSections.push(sec);
-    }
-  });
-  if (summaryBlocks.length > 0) {
-    pages.push(summaryBlocks);
+function renderA4BlockHtml(blk) {
+  if (blk.kind === "ch_header") {
+    return `<div><div class="a4-ch-title">${esc(blk.title)}</div><div class="a4-ch-sub">${esc(blk.sub)}</div></div>`;
   }
-
-  // Page 2+: Question & Answers (auto-splits into as many A4 pages as needed)
-  let curBlocks = [];
-  let curWeight = 0;
-  const MAX_WEIGHT = 920; // safe fit per A4 sheet without overflow
-
-  function flushPage() {
-    if (curBlocks.length > 0) {
-      pages.push(curBlocks);
-      curBlocks = [];
-      curWeight = 0;
-    }
+  if (blk.kind === "big_head") {
+    return `<div class="a4-big-head">${esc(blk.text)}</div>${blk.sub ? `<div class="a4-qa-sub">${esc(blk.sub)}</div>` : ""}`;
   }
-
-  otherSections.forEach(sec => {
-    const secTitle = sec.title || "";
-    if (sec.type === "mcq") {
-      (sec.items || []).forEach((it, idx) => {
-        const w = (it.question || "").length + 140;
-        if (curWeight > 0 && curWeight + w > MAX_WEIGHT) flushPage();
-        curBlocks.push({ kind: "mcq", secTitle: idx === 0 ? secTitle : "", item: it });
-        curWeight += w;
-      });
-    } else if (sec.type === "case_study") {
-      const w = (sec.scenario || "").length + 220;
-      if (curWeight > 0 && curWeight + w > MAX_WEIGHT) flushPage();
-      curBlocks.push({ kind: "case_study", secTitle, scenario: sec.scenario || "", mcq: sec.mcq || null });
-      curWeight += w;
-    } else {
-      (sec.items || []).forEach((it, idx) => {
-        const qTxt = `${it.q_no ? it.q_no + ". " : ""}${it.question || ""}`;
-        const aLines = String(it.answer || "").split("\n");
-        const tbls = (it.table ? [it.table] : []).concat(it.tables || []);
-        const totalLen = qTxt.length + String(it.answer || "").length + 60;
-
-        // If it fits on a single page cleanly, or pack with current page
-        if (totalLen <= MAX_WEIGHT) {
-          if (curWeight > 0 && curWeight + totalLen > MAX_WEIGHT) flushPage();
-          curBlocks.push({
-            kind: "qa",
-            secTitle: idx === 0 ? secTitle : "",
-            qTxt,
-            aTxt: it.answer || "",
-            tables: tbls
-          });
-          curWeight += totalLen;
-        } else {
-          // Very long answer: split cleanly across multiple A4 pages
-          flushPage();
-          let chunk = [];
-          let chunkLen = qTxt.length + 50;
-          let isFirstPart = true;
-          aLines.forEach(line => {
-            if (chunk.length > 0 && chunkLen + line.length + 30 > MAX_WEIGHT) {
-              pages.push([{
-                kind: "qa",
-                secTitle: (isFirstPart && idx === 0) ? secTitle : "",
-                qTxt: isFirstPart ? qTxt : `${it.q_no ? it.q_no + ". " : ""}(जारी...)`,
-                aTxt: chunk.join("\n"),
-                tables: []
-              }]);
-              isFirstPart = false;
-              chunk = [];
-              chunkLen = 40;
-            }
-            chunk.push(line);
-            chunkLen += line.length + 35;
-          });
-          if (chunk.length > 0 || tbls.length > 0) {
-            curBlocks.push({
-              kind: "qa",
-              secTitle: (isFirstPart && idx === 0) ? secTitle : "",
-              qTxt: isFirstPart ? qTxt : `${it.q_no ? it.q_no + ". " : ""}(जारी...)`,
-              aTxt: chunk.join("\n"),
-              tables: tbls
-            });
-            curWeight = chunkLen;
-          }
-        }
-      });
-    }
-  });
-
-  flushPage();
-  if (pages.length === 0) {
-    pages.push([{ kind: "empty", secTitle: "Content Unavailable" }]);
-  }
-  return pages;
-}
-
-function renderA4Block(blk) {
   if (blk.kind === "note") {
-    return `
-      ${blk.secTitle ? `<div class="a4-sec-head">${esc(blk.secTitle)}</div>` : ""}
-      <div class="a4-block">
-        ${blk.heading ? `<div class="a4-block-h">${esc(blk.heading)}</div>` : ""}
-        <div class="a4-block-p">${esc(blk.body)}</div>
-      </div>`;
+    return `<div class="a4-block">${blk.heading ? `<div class="a4-block-h">${esc(blk.heading)}</div>` : ""}${blk.body ? `<div class="a4-block-p">${esc(blk.body)}</div>` : ""}</div>`;
   }
   if (blk.kind === "qa") {
     let tbls = "";
     (blk.tables || []).forEach(t => { tbls += renderTable(t); });
-    return `
-      ${blk.secTitle ? `<div class="a4-sec-head">${esc(blk.secTitle)}</div>` : ""}
-      <div class="a4-block">
-        <div class="a4-q">${esc(blk.qTxt)}</div>
-        ${blk.aTxt ? `<div class="a4-a">उत्तर– ${esc(blk.aTxt)}</div>` : ""}
-        ${tbls}
-      </div>`;
+    return `<div class="a4-block">${blk.qTxt ? `<div class="a4-q">${esc(blk.qTxt)}</div>` : ""}${blk.aTxt ? `<div class="a4-a">${blk.noPrefix ? "" : "उत्तर– "}${esc(blk.aTxt)}</div>` : ""}${tbls}</div>`;
   }
   if (blk.kind === "mcq") {
     const it = blk.item;
-    const opts = (it.options || []).map((o, i) => `<div style="font-size:11.5px;color:${i===it.answer_index?'#2878C8':'#222'};font-weight:${i===it.answer_index?'700':'500'};">${STUDY_OPT_LABELS[i] || (i+1)+"."} ${esc(o)}</div>`).join("");
-    return `
-      ${blk.secTitle ? `<div class="a4-sec-head">${esc(blk.secTitle)}</div>` : ""}
-      <div class="a4-block">
-        <div class="a4-q">${it.q_no ? esc(it.q_no)+". " : ""}${esc(it.question)}</div>
-        <div style="margin-top:3px;">${opts}</div>
-      </div>`;
+    const opts = (it.options || []).map((o, i) => `<div style="font-size:11px;color:${i===it.answer_index?'#2878C8':'#222'};font-weight:${i===it.answer_index?'700':'500'};">${STUDY_OPT_LABELS[i] || (i+1)+"."} ${esc(o)}</div>`).join("");
+    return `<div class="a4-block"><div class="a4-q">${it.q_no ? esc(it.q_no)+". " : ""}${esc(it.question)}</div><div style="margin-top:2px;">${opts}</div></div>`;
   }
   if (blk.kind === "case_study") {
-    return `
-      ${blk.secTitle ? `<div class="a4-sec-head">${esc(blk.secTitle)}</div>` : ""}
-      <div class="a4-block"><div class="a4-block-p">${esc(blk.scenario)}</div></div>`;
+    return `<div class="a4-block"><div class="a4-block-p">${esc(blk.scenario)}</div></div>`;
   }
   return `<div class="a4-block"><div class="a4-block-p">Digital content for this chapter has not been added yet.</div></div>`;
 }
@@ -1104,30 +993,185 @@ function renderA4Block(blk) {
 function renderStudyReader(classId, subjectId, bookId, chapterId) {
   const { cls, sub, book, ch } = findHierarchy(classId, subjectId, bookId, chapterId);
   if (!cls || !sub || !book || !ch) return topBar("Chapter Not Found");
+  const chTitle = ch.title_hi || ch.title || ch.code || "Chapter";
+  return topBar(book.title, `${cls.name} • ${sub.name} • ${chTitle}`) + `
+    <div id="a4-reader-wrap" class="content stack" style="padding:12px 10px 24px;gap:14px;"></div>`;
+}
+
+function paginateA4Reader(classId, subjectId, bookId, chapterId, fontSizeSetting) {
+  const wrap = document.getElementById("a4-reader-wrap");
+  if (!wrap) return;
+  const { cls, sub, book, ch } = findHierarchy(classId, subjectId, bookId, chapterId);
+  if (!cls || !sub || !book || !ch) return;
 
   const chTitle = ch.title_hi || ch.title || ch.code || "Chapter";
-  const pages = buildChapterA4Pages(ch);
+  const a4Scale = fontSizeSetting === "large" ? "13.5px" : (fontSizeSetting === "small" ? "10.8px" : "11.8px");
 
-  const sheetsHtml = pages.map((pageBlocks, idx) => {
-    const blocksHtml = pageBlocks.map(renderA4Block).join("");
-    return `
-      <div class="a4-sheet" style="background-image:url('${A4_BG}');">
-        <div class="a4-body">
-          ${idx === 0 ? `
-            <div>
-              <div class="a4-ch-title">${esc(chTitle)}</div>
-              <div class="a4-ch-sub">${esc(cls.name)} • ${esc(sub.name)}${ch.title_en ? ` • ${esc(ch.title_en)}` : ""}</div>
-            </div>` : ""}
-          ${blocksHtml}
-        </div>
-        <div class="a4-page-num">${idx + 1}</div>
-      </div>`;
-  }).join("");
+  const measurer = document.createElement("div");
+  measurer.className = "a4-sheet";
+  measurer.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;width:" + wrap.clientWidth + "px;";
+  measurer.innerHTML = `<div class="a4-body"></div>`;
+  wrap.appendChild(measurer);
+  const mBody = measurer.querySelector(".a4-body");
+  const maxH = mBody.clientHeight;
 
-  return topBar(book.title, `${cls.name} • ${sub.name} • ${chTitle}`) + `
-    <div class="content stack" style="padding:12px 10px 24px;gap:14px;">
-      ${sheetsHtml}
-    </div>`;
+  function applyScale(el) {
+    el.querySelectorAll(".a4-q,.a4-a,.a4-block-p").forEach(n => { n.style.fontSize = a4Scale; });
+  }
+
+  function fits(blocks) {
+    mBody.innerHTML = blocks.map(renderA4BlockHtml).join("");
+    applyScale(mBody);
+    return mBody.scrollHeight <= maxH + 1;
+  }
+
+  function splitWordsBinary(prefixBlocks, makeBlockFn, text) {
+    const words = text.split(/(\s+)/);
+    let lo = 0, hi = words.length, best = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const part = words.slice(0, mid).join("").trimEnd();
+      const testBlocks = prefixBlocks.concat([makeBlockFn(part)]);
+      if (fits(testBlocks)) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    const head = words.slice(0, best).join("").trimEnd();
+    const tail = words.slice(best).join("").trimStart();
+    return { head, tail };
+  }
+
+  const pages = [];
+  let cur = [];
+
+  function pushPage() {
+    if (cur.length > 0) {
+      pages.push(cur);
+      cur = [];
+    }
+  }
+
+  const summaryItems = [];
+  const otherSections = [];
+  (ch.sections || []).forEach(sec => {
+    if (sec.type === "study_notes") {
+      (sec.items || []).forEach(it => summaryItems.push(it));
+    } else {
+      otherSections.push(sec);
+    }
+  });
+
+  // 1. SUMMARY PHASE (Page 1+, spills cleanly to Page 2 if long, then leaves rest of that page blank)
+  if (summaryItems.length > 0) {
+    cur.push({ kind: "ch_header", title: chTitle, sub: `${cls.name} • ${sub.name}${ch.title_en ? " • " + ch.title_en : ""}` });
+    cur.push({ kind: "big_head", text: "समरी (SUMMARY)", sub: "" });
+
+    summaryItems.forEach(it => {
+      let heading = it.heading || "";
+      let remaining = it.body || "";
+      while (remaining.length > 0 || heading) {
+        const cand = { kind: "note", heading, body: remaining };
+        if (fits(cur.concat([cand]))) {
+          cur.push(cand);
+          heading = "";
+          remaining = "";
+        } else {
+          const { head, tail } = splitWordsBinary(cur, part => ({ kind: "note", heading, body: part }), remaining);
+          if (head.length > 20) {
+            cur.push({ kind: "note", heading, body: head });
+            pushPage();
+            heading = "";
+            remaining = tail;
+          } else if (cur.length > 0) {
+            pushPage();
+          } else {
+            cur.push({ kind: "note", heading, body: remaining });
+            pushPage();
+            heading = "";
+            remaining = "";
+          }
+        }
+      }
+    });
+    pushPage(); // Leave remaining space of Summary's last page blank; Q&A starts on new page
+  }
+
+  // 2. QUESTION & ANSWERS PHASE (starts on fresh A4 page, packs tightly line-by-line)
+  if (otherSections.length > 0) {
+    const qaSub = `${ch.number ? "पाठ " + ch.number + " : " : ""}${chTitle} • प्रश्न एवं उत्तर`;
+    cur.push({ kind: "big_head", text: "प्रश्न-अभ्यास (QUESTION ANSWERS)", sub: qaSub });
+
+    otherSections.forEach(sec => {
+      if (sec.type === "mcq") {
+        (sec.items || []).forEach(it => {
+          const blk = { kind: "mcq", item: it };
+          if (!fits(cur.concat([blk]))) { pushPage(); }
+          cur.push(blk);
+        });
+      } else if (sec.type === "case_study") {
+        const blk = { kind: "case_study", scenario: sec.scenario || "" };
+        if (!fits(cur.concat([blk]))) { pushPage(); }
+        cur.push(blk);
+      } else {
+        (sec.items || []).forEach(it => {
+          const qTxt = `${it.q_no ? it.q_no + ". " : ""}${it.question || ""}`;
+          const tbls = (it.table ? [it.table] : []).concat(it.tables || []);
+          let remaining = String(it.answer || "");
+          let isFirst = true;
+
+          while (remaining.length > 0 || isFirst) {
+            const cand = {
+              kind: "qa",
+              qTxt: isFirst ? qTxt : "",
+              aTxt: remaining,
+              noPrefix: !isFirst,
+              tables: tbls
+            };
+            if (fits(cur.concat([cand]))) {
+              cur.push(cand);
+              isFirst = false;
+              remaining = "";
+            } else {
+              const { head, tail } = splitWordsBinary(
+                cur,
+                part => ({ kind: "qa", qTxt: isFirst ? qTxt : "", aTxt: part, noPrefix: !isFirst, tables: [] }),
+                remaining
+              );
+              if (head.length >= 35 || (!isFirst && head.length > 0)) {
+                cur.push({ kind: "qa", qTxt: isFirst ? qTxt : "", aTxt: head, noPrefix: !isFirst, tables: [] });
+                pushPage();
+                isFirst = false;
+                remaining = tail;
+              } else if (cur.length > 0) {
+                pushPage();
+              } else {
+                cur.push(cand);
+                pushPage();
+                isFirst = false;
+                remaining = "";
+              }
+            }
+          }
+        });
+      }
+    });
+    pushPage();
+  }
+
+  if (pages.length === 0) {
+    pages.push([{ kind: "empty" }]);
+  }
+
+  wrap.removeChild(measurer);
+  wrap.innerHTML = pages.map((pageBlocks, idx) => `
+    <div class="a4-sheet" style="background-image:url('${A4_BG}');">
+      <div class="a4-body">${pageBlocks.map(renderA4BlockHtml).join("")}</div>
+      <div class="a4-page-num">${idx + 1}</div>
+    </div>`).join("");
+  applyScale(wrap);
 }
 
 function renderGamesSelectClass() {
@@ -1508,10 +1552,7 @@ function render() {
     });
   } else if (cur.view === "reader") {
     root.innerHTML = renderStudyReader(cur.classId, cur.subjectId, cur.bookId, cur.chapterId);
-    const fSz = getSettings().fontSize;
-    const qScale = fSz === "large" ? "18px" : (fSz === "small" ? "14.5px" : "16px");
-    const a4Scale = fSz === "large" ? "14.2px" : (fSz === "small" ? "11.5px" : "12.6px");
-    document.querySelectorAll(".q-text,.a-text,.a4-q,.a4-a,.a4-block-p").forEach(el => { el.style.fontSize = el.className.startsWith("a4-") ? a4Scale : qScale; });
+    paginateA4Reader(cur.classId, cur.subjectId, cur.bookId, cur.chapterId, getSettings().fontSize);
     bindTopBar();
     document.querySelectorAll("[data-pidx]").forEach(b => {
       b.addEventListener("click", () => { currentA4Page = parseInt(b.dataset.pidx, 10); render(); window.scrollTo(0, 0); });
