@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "RS STUDY",
-  "short_name": "RS STUDY",
-  "description": "RS STUDY — Learn Smart. Study Better. Class 6 to Class 12 NCERT Books, Chapters, Q&A and Interactive MCQ Quizzes.",
+  "name": "RANGER STARK EDUCATION",
+  "short_name": "RS EDUCATION",
+  "description": "RANGER STARK EDUCATION – Your All-in-One Learning Platform for Classes 6–12. Learn, Practice, Play MCQ Games, and Prepare for Exams.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
