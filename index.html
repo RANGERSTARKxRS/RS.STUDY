@@ -1332,6 +1332,157 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   }
 }
 
+
+/* === RANGER STARK NOTES v9 === */
+.rsn-hero {
+  background: linear-gradient(135deg, #0D2537 0%, #1F5B4F 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 24px rgba(13, 37, 55, 0.16);
+}
+.rsn-hero-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  background: rgba(255,255,255,0.16);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.rsn-hero h2 { font-size: 20px; font-weight: 900; margin: 0 0 4px; }
+.rsn-hero p { font-size: 13px; opacity: 0.92; margin: 0; font-weight: 600; }
+.rsn-subj-title {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #475569;
+  text-transform: uppercase;
+  margin: 16px 4px 10px;
+}
+.rsn-grid { display: grid; gap: 12px; }
+.rsn-book-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 18px;
+  padding: 15px 14px;
+  border: 2px solid rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+.rsn-book-card:active, .rsn-book-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+.rsn-book-ic {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  color: #fff;
+  flex-shrink: 0;
+  font-weight: 900;
+}
+.rsn-book-title { font-size: 15.5px; font-weight: 900; color: #0F172A; line-height: 1.25; }
+.rsn-book-sub { font-size: 12px; font-weight: 600; color: #475569; margin-top: 3px; }
+.rsn-book-pill {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  color: #0F172A;
+}
+.rsn-ch-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 15px;
+  padding: 13px 14px;
+  cursor: pointer;
+  transition: border-color .15s ease, transform .12s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.rsn-ch-card:hover, .rsn-ch-card:active {
+  border-color: #2563EB;
+  transform: translateY(-1px);
+}
+.rsn-ch-num {
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  color: #fff;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rsn-ch-sec {
+  font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.4px; color: #64748B;
+}
+.rsn-ch-title { font-size: 14.5px; font-weight: 800; color: #0F172A; margin-top: 1px; }
+.rsn-ch-auth { font-size: 11.5px; font-weight: 600; color: #64748B; margin-top: 2px; }
+.rsn-full-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.12);
+}
+.rsn-reader-wrap {
+  display: flex; flex-direction: column; height: 100vh; width: 100%;
+  background: #FFF9F0;
+}
+.rsn-reader-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px;
+  background: #0D2537;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+.rsn-rbtn {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap;
+}
+.rsn-rbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+.rsn-rtitle {
+  flex: 1; min-width: 0;
+  font-size: 13.5px; font-weight: 800;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rsn-rsub {
+  font-size: 10.5px; opacity: 0.82; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rsn-iframe {
+  flex: 1; width: 100%; border: 0; display: block; background: #FFF9F0;
+}
 </style>
 <meta name="theme-color" content="#041C4C" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -4235,6 +4386,175 @@ window.addEventListener("DOMContentLoaded", () => {
   render();
   syncBooksFromSupabase(false);
 });
+
+// =========================================================
+// RANGER STARK EDUCATION v9: RANGER STARK NOTES SECTION
+// 4 Class 11 Visual Books · 35 Chapters · 374 Embedded Visuals
+// =========================================================
+const RS_NOTES_BOOKS = [{"id": "notes_c11_antra", "class_num": 11, "class_label": "Class 11", "subject": "Hindi Core", "title": "अंतरा (भाग 1) — कक्षा 11", "subtitle": "Complete Visual Book · गद्य खंड (1–8) & काव्य खंड (9–16)", "badge": "16 Chapters • 162 Visuals", "accent": "#B84220", "bg": "linear-gradient(135deg,#FFF1E6,#FDE2D2)", "index_url": "./notes/class_11/antra/00-antra-class-11-complete-book.html", "chapters": [{"n": 1, "section": "गद्य खंड", "title": "ईदगाह", "author": "प्रेमचंद (1880–1936)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-1"}, {"n": 2, "section": "गद्य खंड", "title": "दोपहर का भोजन", "author": "अमरकांत (1925–2014)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-2"}, {"n": 3, "section": "गद्य खंड", "title": "टॉर्च बेचनेवाले", "author": "हरिशंकर परसाई (1922–1995)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-3"}, {"n": 4, "section": "गद्य खंड", "title": "गूँगे", "author": "रांगेय राघव (1923–1962)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-4"}, {"n": 5, "section": "गद्य खंड", "title": "ज्योतिबा फुले", "author": "सुधा अरोड़ा (जन्म 1948)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-5"}, {"n": 6, "section": "गद्य खंड", "title": "खानाबदोश", "author": "ओमप्रकाश वाल्मीकि (1950–2013)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-6"}, {"n": 7, "section": "गद्य खंड", "title": "उसकी माँ", "author": "पांडेय बेचन शर्मा 'उग्र' (1900–1967)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-7"}, {"n": 8, "section": "गद्य खंड", "title": "भारतवर्ष की उन्नति कैसे हो सकती है?", "author": "भारतेंदु हरिश्चंद्र (1850–1885)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-8"}, {"n": 9, "section": "काव्य खंड", "title": "कबीर के पद", "author": "कबीर (लगभग 1398–1518)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-9"}, {"n": 10, "section": "काव्य खंड", "title": "सूरदास के पद", "author": "सूरदास (लगभग 1478–1583)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-10"}, {"n": 11, "section": "काव्य खंड", "title": "देव — हँसी की चोट, सपना, दरबार", "author": "देव (1673–1767)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-11"}, {"n": 12, "section": "काव्य खंड", "title": "संध्या के बाद", "author": "सुमित्रानंदन पंत (1900–1977)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-12"}, {"n": 13, "section": "काव्य खंड", "title": "महादेवी वर्मा — जाग तुझको दूर जाना", "author": "महादेवी वर्मा (1907–1987)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-13"}, {"n": 14, "section": "काव्य खंड", "title": "बादल को घिरते देखा है", "author": "नागार्जुन (1911–1998)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-14"}, {"n": 15, "section": "काव्य खंड", "title": "हस्तक्षेप", "author": "श्रीकांत वर्मा (1931–1986)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-15"}, {"n": 16, "section": "काव्य खंड", "title": "घर में वापसी", "author": "धूमिल (1936–1975)", "url": "./notes/class_11/antra/00-antra-class-11-complete-book.html#ch-16"}]}, {"id": "notes_c11_antral", "class_num": 11, "class_label": "Class 11", "subject": "Hindi Core", "title": "अंतराल (भाग 1) — कक्षा 11", "subtitle": "Complete Visual Book · पूरक पाठ्यपुस्तक", "badge": "3 Chapters • 30 Visuals", "accent": "#1F5B4F", "bg": "linear-gradient(135deg,#E7F6F2,#CCEAE3)", "index_url": "./notes/class_11/antral/00_Index.html", "chapters": [{"n": 1, "section": "अंतराल भाग-1", "title": "हुसैन की कहानी अपनी ज़बानी", "author": "मकबूल फ़िदा हुसैन", "url": "./notes/class_11/antral/01_Husain_Ki_Kahani_Apni_Zabani.html"}, {"n": 2, "section": "अंतराल भाग-1", "title": "आवारा मसीहा : दिशाहारा", "author": "विष्णु प्रभाकर", "url": "./notes/class_11/antral/02_Awara_Masiha_Dishahara.html"}, {"n": 3, "section": "अंतराल भाग-1", "title": "अंडे के छिलके", "author": "मोहन राकेश", "url": "./notes/class_11/antral/03_Ande_Ke_Chhilke.html"}]}, {"id": "notes_c11_hornbill", "class_num": 11, "class_label": "Class 11", "subject": "English Core", "title": "Hornbill — Class 11 English", "subtitle": "Complete Visual Book · 6 Prose + 5 Poems", "badge": "11 Chapters • 120 Visuals", "accent": "#1D4ED8", "bg": "linear-gradient(135deg,#E8F0FE,#D2E3FC)", "index_url": "./notes/class_11/hornbill/00_Index.html", "chapters": [{"n": 1, "section": "Prose 1", "title": "The Portrait of a Lady", "author": "Khushwant Singh", "url": "./notes/class_11/hornbill/01_The_Portrait_of_a_Lady.html"}, {"n": 2, "section": "Poem 1", "title": "A Photograph", "author": "Shirley Toulson", "url": "./notes/class_11/hornbill/02_A_Photograph.html"}, {"n": 3, "section": "Prose 2", "title": "We're Not Afraid to Die… if We Can All Be Together", "author": "Gordon Cook & Alan East", "url": "./notes/class_11/hornbill/03_We_re_Not_Afraid_to_Die.html"}, {"n": 4, "section": "Prose 3", "title": "Discovering Tut: the Saga Continues", "author": "A. R. Williams", "url": "./notes/class_11/hornbill/04_Discovering_Tut_the_Saga_Continues.html"}, {"n": 5, "section": "Poem 2", "title": "The Laburnum Top", "author": "Ted Hughes", "url": "./notes/class_11/hornbill/05_The_Laburnum_Top.html"}, {"n": 6, "section": "Poem 3", "title": "The Voice of the Rain", "author": "Walt Whitman", "url": "./notes/class_11/hornbill/06_The_Voice_of_the_Rain.html"}, {"n": 7, "section": "Prose 4", "title": "The Ailing Planet: the Green Movement's Role", "author": "Nani Palkhivala", "url": "./notes/class_11/hornbill/07_The_Ailing_Planet.html"}, {"n": 8, "section": "Prose 5", "title": "The Adventure", "author": "Jayant Narlikar", "url": "./notes/class_11/hornbill/08_The_Adventure.html"}, {"n": 9, "section": "Poem 4", "title": "Childhood", "author": "Markus Natten", "url": "./notes/class_11/hornbill/09_Childhood.html"}, {"n": 10, "section": "Prose 6", "title": "Silk Road", "author": "Nick Middleton", "url": "./notes/class_11/hornbill/10_Silk_Road.html"}, {"n": 11, "section": "Poem 5", "title": "Father to Son", "author": "Elizabeth Jennings", "url": "./notes/class_11/hornbill/11_Father_to_Son.html"}]}, {"id": "notes_c11_snapshots", "class_num": 11, "class_label": "Class 11", "subject": "English Core", "title": "Snapshots — Class 11 English", "subtitle": "Complete Visual Book · Supplementary Reader", "badge": "5 Chapters • 62 Visuals", "accent": "#7C3AED", "bg": "linear-gradient(135deg,#F3E8FF,#E9D5FF)", "index_url": "./notes/class_11/snapshots/00_Index.html", "chapters": [{"n": 1, "section": "Chapter 1", "title": "The Summer of the Beautiful White Horse", "author": "William Saroyan", "url": "./notes/class_11/snapshots/Snapshots_01_The_Summer_of_the_Beautiful_White_Horse.html"}, {"n": 2, "section": "Chapter 2", "title": "The Address", "author": "Marga Minco", "url": "./notes/class_11/snapshots/Snapshots_Ch02_The_Address.html"}, {"n": 3, "section": "Chapter 3", "title": "Mother's Day", "author": "J. B. Priestley", "url": "./notes/class_11/snapshots/Snapshots_03_Mothers_Day.html"}, {"n": 4, "section": "Chapter 4", "title": "Birth", "author": "A. J. Cronin", "url": "./notes/class_11/snapshots/Snapshots_04_Birth.html"}, {"n": 5, "section": "Chapter 5", "title": "The Tale of Melon City", "author": "Vikram Seth", "url": "./notes/class_11/snapshots/Snapshots_05_The_Tale_of_Melon_City.html"}]}];
+
+function _findRsNotesBook(bookId) {
+  return RS_NOTES_BOOKS.find(b => b.id === bookId) || null;
+}
+
+const _origRenderHomeV9 = renderHome;
+renderHome = function() {
+  return _origRenderHomeV9()
+    .replace("EDUCATION NOTES", "RANGER STARK NOTES")
+    .replace("Coming Soon • Notes jald aayenge (Class 6 – 12)", "Class 11 • 4 Visual Books • 35 Chapters Ready");
+};
+
+function renderRsNotesHome() {
+  const hindiBooks = RS_NOTES_BOOKS.filter(b => b.subject === "Hindi Core");
+  const engBooks = RS_NOTES_BOOKS.filter(b => b.subject === "English Core");
+  const cardHtml = (b) => `
+    <div class="rsn-book-card" data-rsn-book="${b.id}" style="background:${b.bg};">
+      <div class="rsn-book-ic" style="background:${b.accent};">&#128218;</div>
+      <div style="flex:1;min-width:0;">
+        <div class="rsn-book-title">${esc(b.title)}</div>
+        <div class="rsn-book-sub">${esc(b.subtitle)}</div>
+        <span class="rsn-book-pill">${esc(b.badge)}</span>
+      </div>
+      <div style="font-size:24px;font-weight:900;color:${b.accent};">&#8250;</div>
+    </div>`;
+
+  return topBar("RANGER STARK NOTES", "Class 11 Visual Books") + `
+    <div class="content">
+      <div class="rsn-hero">
+        <div class="rsn-hero-badge">RANGER STARK EDUCATION</div>
+        <h2>RANGER STARK NOTES</h2>
+        <p>Class 11 • 4 Complete Visual Books • 35 Chapters • 374 Embedded Illustrations</p>
+      </div>
+      <div class="rsn-subj-title">Hindi Core (हिंदी)</div>
+      <div class="rsn-grid">${hindiBooks.map(cardHtml).join("")}</div>
+      <div class="rsn-subj-title">English Core</div>
+      <div class="rsn-grid">${engBooks.map(cardHtml).join("")}</div>
+    </div>`;
+}
+
+function renderRsNotesBook(bookId) {
+  const b = _findRsNotesBook(bookId);
+  if (!b) return topBar("Notes Book Not Found");
+  const chHtml = b.chapters.map(ch => `
+    <div class="rsn-ch-card" data-rsn-ch="${ch.n}">
+      <div class="rsn-ch-num" style="background:${b.accent};">${ch.n}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="rsn-ch-sec">${esc(ch.section)}</div>
+        <div class="rsn-ch-title">${esc(ch.title)}</div>
+        <div class="rsn-ch-auth">${esc(ch.author)}</div>
+      </div>
+      <div style="font-size:22px;font-weight:900;color:${b.accent};">&#8250;</div>
+    </div>`).join("");
+
+  return topBar(b.title, `${b.class_label} • ${b.subject} • ${b.chapters.length} Chapters`) + `
+    <div class="content">
+      <button class="rsn-full-btn" id="rsn-open-full" style="background:${b.accent};">
+        &#128214; Open Complete Book Index
+      </button>
+      <div class="rsn-grid">${chHtml}</div>
+    </div>`;
+}
+
+function renderRsNotesReader(bookId, chapterNum, customUrl, customTitle) {
+  const b = _findRsNotesBook(bookId);
+  if (!b) return topBar("Reader Not Found");
+  const idx = b.chapters.findIndex(c => c.n === chapterNum);
+  const ch = idx >= 0 ? b.chapters[idx] : null;
+  const prevCh = idx > 0 ? b.chapters[idx - 1] : null;
+  const nextCh = (idx >= 0 && idx < b.chapters.length - 1) ? b.chapters[idx + 1] : null;
+  const targetUrl = customUrl || (ch ? ch.url : b.index_url);
+  const titleText = customTitle || (ch ? `Ch ${ch.n}: ${ch.title}` : b.title);
+  const subText = ch ? `${b.title} • ${ch.section}` : `${b.class_label} • Complete Book`;
+
+  return `
+    <div class="rsn-reader-wrap">
+      <div class="rsn-reader-bar">
+        <button class="rsn-rbtn" id="rsn-back">&#8592; Back</button>
+        <div style="flex:1;min-width:0;">
+          <div class="rsn-rtitle">${esc(titleText)}</div>
+          <div class="rsn-rsub">${esc(subText)}</div>
+        </div>
+        ${ch ? `<button class="rsn-rbtn" id="rsn-prev" ${prevCh ? "" : "disabled"}>&#8249;</button>
+        <button class="rsn-rbtn" id="rsn-next" ${nextCh ? "" : "disabled"}>&#8250;</button>` : ""}
+        <a class="rsn-rbtn" href="${esc(targetUrl)}" target="_blank" rel="noopener" title="Open Full Page">&#8599;</a>
+      </div>
+      <iframe class="rsn-iframe" src="${esc(targetUrl)}" title="${esc(titleText)}" loading="eager"></iframe>
+    </div>`;
+}
+
+const _origRenderV9 = render;
+render = function() {
+  const cur = navStack[navStack.length - 1];
+  const root = document.getElementById("app");
+
+  if (cur && cur.view === "rs_notes_home") {
+    root.innerHTML = renderRsNotesHome();
+    bindTopBar();
+    document.querySelectorAll("[data-rsn-book]").forEach(el => {
+      el.addEventListener("click", () => navigate({ view: "rs_notes_book", bookId: el.dataset.rsnBook }));
+    });
+    return;
+  }
+
+  if (cur && cur.view === "rs_notes_book") {
+    root.innerHTML = renderRsNotesBook(cur.bookId);
+    bindTopBar();
+    const b = _findRsNotesBook(cur.bookId);
+    const fullBtn = document.getElementById("rsn-open-full");
+    if (fullBtn && b) {
+      fullBtn.addEventListener("click", () => navigate({
+        view: "rs_notes_reader", bookId: b.id, chapterNum: null, customUrl: b.index_url, customTitle: b.title
+      }));
+    }
+    document.querySelectorAll("[data-rsn-ch]").forEach(el => {
+      el.addEventListener("click", () => navigate({
+        view: "rs_notes_reader", bookId: cur.bookId, chapterNum: parseInt(el.dataset.rsnCh, 10)
+      }));
+    });
+    return;
+  }
+
+  if (cur && cur.view === "rs_notes_reader") {
+    root.innerHTML = renderRsNotesReader(cur.bookId, cur.chapterNum, cur.customUrl, cur.customTitle);
+    const backBtn = document.getElementById("rsn-back");
+    if (backBtn) backBtn.addEventListener("click", () => goBack());
+    const b = _findRsNotesBook(cur.bookId);
+    if (b && cur.chapterNum != null) {
+      const idx = b.chapters.findIndex(c => c.n === cur.chapterNum);
+      const prevBtn = document.getElementById("rsn-prev");
+      const nextBtn = document.getElementById("rsn-next");
+      if (prevBtn && idx > 0) {
+        prevBtn.addEventListener("click", () => {
+          navStack[navStack.length - 1] = { view: "rs_notes_reader", bookId: b.id, chapterNum: b.chapters[idx - 1].n };
+          render();
+        });
+      }
+      if (nextBtn && idx >= 0 && idx < b.chapters.length - 1) {
+        nextBtn.addEventListener("click", () => {
+          navStack[navStack.length - 1] = { view: "rs_notes_reader", bookId: b.id, chapterNum: b.chapters[idx + 1].n };
+          render();
+        });
+      }
+    }
+    return;
+  }
+
+  _origRenderV9();
+
+  // Wire Home screen RANGER STARK NOTES tile to open our dedicated Notes hub
+  if (cur && cur.view === "home") {
+    const studyTile = document.getElementById("go-study");
+    if (studyTile && !studyTile._rsnBound) {
+      const cloned = studyTile.cloneNode(true);
+      cloned._rsnBound = true;
+      studyTile.parentNode.replaceChild(cloned, studyTile);
+      cloned.addEventListener("click", () => navigate({ view: "rs_notes_home" }));
+      cloned.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); navigate({ view: "rs_notes_home" }); }
+      });
+    }
+  }
+};
 </script>
 </body>
 </html>
